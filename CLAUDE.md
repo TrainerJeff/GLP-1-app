@@ -43,9 +43,32 @@ python main.py
 
 > Update this table once the tech stack and scripts are finalized.
 
-## Architecture
+## Apify Integration
 
-> Document the key directories and modules here as the project grows.
+The app uses [Apify](https://apify.com) to scrape and aggregate GLP-1 medication data.
+
+### Setup
+
+1. Copy `.env.example` to `.env` and fill in your token:
+   ```bash
+   cp .env.example .env
+   ```
+2. Get your `APIFY_TOKEN` from [console.apify.com/account/integrations](https://console.apify.com/account/integrations).
+3. Install dependencies and run:
+   ```bash
+   npm install
+   npm run dev
+   ```
+
+### Key modules
+
+| File | Purpose |
+|------|---------|
+| `src/apify/client.js` | Initializes the authenticated `ApifyClient` |
+| `src/apify/actors.js` | Helper functions to run actors and fetch results |
+| `src/index.js` | Entry point — demonstrates fetching GLP-1 news |
+
+## Architecture
 
 ```
 GLP-1-app/
@@ -53,8 +76,15 @@ GLP-1-app/
 │   ├── hooks/
 │   │   └── session-start.sh   # Auto-installs deps in web sessions
 │   └── settings.json          # Claude Code hook configuration
-├── CLAUDE.md                  # This file
-└── ...                        # Source files (to be added)
+├── src/
+│   ├── apify/
+│   │   ├── client.js          # Apify client singleton
+│   │   └── actors.js          # Actor helpers (runActor, fetchGLP1News)
+│   └── index.js               # App entry point
+├── .env.example               # Required environment variables
+├── .gitignore
+├── package.json
+└── CLAUDE.md                  # This file
 ```
 
 ## Code Style & Conventions
